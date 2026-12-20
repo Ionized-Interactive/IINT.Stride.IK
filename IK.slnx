@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IK.Game/IK.Game.csproj" />
+  <Project Path="IK.Windows/IK.Windows.csproj" DefaultStartup="true" />
+</Solution>

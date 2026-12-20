@@ -1,0 +1,20 @@
+# Common files
+*.suo
+*.user
+*.VC.db
+*.sdf
+*.lock
+*.log
+
+# IDE files
+_ReSharper*
+.vs/
+.idea/
+
+# Building
+[Bb]in/
+[Oo]bj/
+
+# Backups and cache
+Cache/
+.stride-backup-*/
