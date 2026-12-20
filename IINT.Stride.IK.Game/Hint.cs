@@ -5,17 +5,17 @@ namespace IINT.Stride.IK;
 
 [Display("IK Hint 4dof")]
 [ComponentCategory("Inverse Kinematics")]
-[DataContract(nameof(IKHint))]
+[DataContract(nameof(Hint))]
 
-public class IKHint : EntityComponent
+public class Hint : EntityComponent
 {
-    public IKHint()
+    public Hint()
     {
     }
 
-    public IKType HintType;
+    public HintType HintType;
 
-    public IKAxis RotationAxis = IKAxis.Z;
+    public RotationAxis RotationAxis = RotationAxis.Z;
 
     public override string ToString()
     {

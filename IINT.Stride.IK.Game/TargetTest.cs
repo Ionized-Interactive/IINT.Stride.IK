@@ -4,7 +4,7 @@ using Stride.Core.Mathematics;
 
 namespace IINT.Stride.IK;
 
-public class IKTarget_Test : SyncScript
+public class TargetTest : SyncScript
 {
     public override void Update()
     {

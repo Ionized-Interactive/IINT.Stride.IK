@@ -3,7 +3,7 @@
 /// <summary>
 /// The type of IK hint.
 /// </summary>
-public enum IKType
+public enum HintType
 {
     /// <summary>
     /// First hint.

@@ -1,6 +1,6 @@
 ﻿namespace IINT.Stride.IK;
 
-public enum IKAxis
+public enum RotationAxis
 {
     X,
     Y,

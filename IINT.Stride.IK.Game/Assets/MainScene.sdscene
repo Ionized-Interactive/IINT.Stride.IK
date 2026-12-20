@@ -24,8 +24,8 @@ Hierarchy:
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    2d9f7a74db49cf443a69ea5efcaec762: !IKHint
-                        Id: 89b83dc5-17c0-4cf0-b219-da33f3850b5a
+                    eb45451b4a50bd77b5a0d3645b8711cd: !Hint
+                        Id: 81e2d9b6-b908-4f69-bd2f-1f1453ac418c
                         HintType: Ankle
                         RotationAxis: Z
         -   Entity:
@@ -82,8 +82,8 @@ Hierarchy:
                         Model: 209f9f78-d960-42e0-a9a4-0a23a996fab7:Sphere
                         Materials:
                             7ef3d62a30986ed23a8cce682895c2fa~0: d888b5d7-d6fd-4eba-a8ad-57e92cf110a0:Material
-                    f519b97e18bbfb50bdf3683fbff50688: !IINT.Stride.IK.IKTarget_Test,IINT.Stride.IK.Game
-                        Id: d7d5652d-866c-445f-954b-258eadcaf1db
+                    9c83cad9346aaa47b5f2de50d235392a: !IINT.Stride.IK.TargetTest,IINT.Stride.IK.Game
+                        Id: 28b04ef7-57e4-4706-9a87-70ad856a97b7
         -   Entity:
                 Id: 4cb459f8-4337-4785-a4a2-9fa4354f29f1
                 Name: Skybox
@@ -111,8 +111,8 @@ Hierarchy:
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    458b52f2f6c12d01e2259f87fc387368: !IKHint
-                        Id: 92d0ef80-e46a-4493-a50f-c980b25efb4f
+                    3db418a8f7b37a63ea528bc224198bec: !Hint
+                        Id: edf13848-5071-470b-bc93-cc21c99168f7
                         HintType: Knee
                         RotationAxis: Z
         -   Entity:
@@ -181,8 +181,8 @@ Hierarchy:
                             4965275f4948a1fa7efc8fc9b167a0d0: ref!! 8db67975-9aef-454e-9129-f4c3153294ff
                             f241bc9ebb7369675a35d46f7c293678: ref!! f9e05e2e-bfb9-48d8-ad0c-e0045f26cfa7
                             8e70ff303568935ebf63380231e77481: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
-                    d91ccbe77b77a335f870613dd88db941: !IINT.Stride.IK.IKChain,IINT.Stride.IK.Game
-                        Id: e4010a25-b003-4842-b1f4-68560f1311dd
+                    9ceb47ccbb788f8a0d2c1e8b5f734f1b: !IINT.Stride.IK.Chain,IINT.Stride.IK.Game
+                        Id: 78a91e68-66fb-46d6-b006-59679be363be
                         Link1NodeName: CATRigRLeg1
                         Link2NodeName: CATRigRLeg2
                         Target: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
