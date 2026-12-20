@@ -1,0 +1,203 @@
+!SceneAsset
+Id: 66065f41-68d9-492b-8830-79c2e393791b
+SerializedVersion: {Stride: 3.1.0.2}
+Tags: []
+ChildrenIds: []
+Offset: {X: 0.0, Y: 0.0, Z: 0.0}
+Hierarchy:
+    RootParts:
+        - ref!! ad7d5f1e-d2dc-4ecd-89ce-f9d51158db6d
+        - ref!! 13c82ef0-a721-4d81-b77f-8cd347ef7b15
+        - ref!! 4cb459f8-4337-4785-a4a2-9fa4354f29f1
+        - ref!! 27063fd4-4f26-4493-865b-6cff2e5ca73d
+        - ref!! 90b1ca46-af2d-40ce-a8b0-f2532a99ae27
+        - ref!! cb3b1d55-b285-480f-babc-022daf065691
+        - ref!! eb3bd76d-1449-4b72-afc2-ce7e15e95594
+    Parts:
+        -   Entity:
+                Id: 0ecac443-b5e0-4f3e-910f-5425d3512c1b
+                Name: IK Ankle
+                Components:
+                    572e1ce73b196eed26b3edc95b89cc15: !TransformComponent
+                        Id: f9e05e2e-bfb9-48d8-ad0c-e0045f26cfa7
+                        Position: {X: 0.0, Y: -0.9327663, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    2d9f7a74db49cf443a69ea5efcaec762: !IKHint
+                        Id: 89b83dc5-17c0-4cf0-b219-da33f3850b5a
+                        HintType: Ankle
+                        RotationAxis: Z
+        -   Entity:
+                Id: 13c82ef0-a721-4d81-b77f-8cd347ef7b15
+                Name: Directional light
+                Components:
+                    a3294146fd186c7e2c4ba3f89c23bda9: !TransformComponent
+                        Id: 0f696023-8e06-4ee8-95ac-4abf40fb6c6e
+                        Position: {X: 0.0, Y: 2.0, Z: 0.0}
+                        Rotation: {X: 1.131334E-08, Y: -0.9659258, Z: -0.25881904, W: -4.222196E-08}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    1392ba253a6ff62041052ab2bd43f031: !LightComponent
+                        Id: 52f1a0a4-599e-4beb-afbf-b3d5c1399dc9
+                        Type: !LightDirectional
+                            Color: !ColorRgbProvider
+                                Value: {R: 1.0, G: 1.0, B: 1.0}
+                            Shadow:
+                                Enabled: true
+                                Filter: !LightShadowMapFilterTypePcf
+                                    FilterSize: Filter5x5
+                                Size: Large
+                                DepthRange: {}
+                                PartitionMode: !LightDirectionalShadowMap.PartitionLogarithmic {}
+                                ComputeTransmittance: false
+                                BiasParameters: {}
+                        Intensity: 20.0
+        -   Entity:
+                Id: 27063fd4-4f26-4493-865b-6cff2e5ca73d
+                Name: Ground
+                Components:
+                    d5c7ca36f804083db3f15ac9ab641c02: !TransformComponent
+                        Id: 38f9527e-ce4d-40ad-96da-feb86b059099
+                        Position: {X: 0.0, Y: 0.0, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    deb336a23085d13904bc8d091ff606d6: !ModelComponent
+                        Id: 11a33e2b-8c19-4b47-80f2-549883e6117c
+                        Model: 20c535c9-9154-4c60-9407-4a111ae22ae4:Ground
+                        Materials: {}
+        -   Entity:
+                Id: 4bb72eae-71d0-4b42-b094-9ffea1dccced
+                Name: IK Target
+                Components:
+                    5f622489c7eae7e373b7a03d1f6db467: !TransformComponent
+                        Id: 180a240f-a63a-4a90-b7bd-7148e86e0455
+                        Position: {X: 0.0, Y: -0.9435923, Z: 0.3937414}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 0.1, Y: 0.1, Z: 0.1}
+                        Children: {}
+                    6f423e9ea467092d16b4f19be56388e1: !ModelComponent
+                        Id: 78fe2cb5-ad87-4483-8bc5-3ea08fad67ef
+                        Model: 209f9f78-d960-42e0-a9a4-0a23a996fab7:Sphere
+                        Materials:
+                            7ef3d62a30986ed23a8cce682895c2fa~0: d888b5d7-d6fd-4eba-a8ad-57e92cf110a0:Material
+                    f519b97e18bbfb50bdf3683fbff50688: !IINT.Stride.IK.IKTarget_Test,IINT.Stride.IK.Game
+                        Id: d7d5652d-866c-445f-954b-258eadcaf1db
+        -   Entity:
+                Id: 4cb459f8-4337-4785-a4a2-9fa4354f29f1
+                Name: Skybox
+                Components:
+                    206c788bf63948dea65f1aa997f4c95f: !TransformComponent
+                        Id: 742dc161-0818-4459-95c1-1eb7a2f0592b
+                        Position: {X: 0.0, Y: 2.0, Z: -2.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    50ab9d07393b0d80a6cff9ffb3104e4a: !BackgroundComponent
+                        Id: 819883f4-35fb-45a7-83c2-06836d89a205
+                        Texture: 0cf0a9ab-7501-4143-bb88-c0d0eb1104ea:Skybox texture
+                    5733ca1e623fcf399f389e2b0e7c54ec: !LightComponent
+                        Id: a74562f7-32bc-4c64-9f57-255c8f100eaf
+                        Type: !LightSkybox
+                            Skybox: 7de82a22-b854-4092-8bf3-5ba7207875a0:Skybox
+        -   Entity:
+                Id: 4fb88e9b-4824-4599-8244-da2775e2673c
+                Name: IK Knee
+                Components:
+                    f0d29c9c818ab45ee37b0391af8f70c6: !TransformComponent
+                        Id: 8db67975-9aef-454e-9129-f4c3153294ff
+                        Position: {X: 0.0, Y: -0.493, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    458b52f2f6c12d01e2259f87fc387368: !IKHint
+                        Id: 92d0ef80-e46a-4493-a50f-c980b25efb4f
+                        HintType: Knee
+                        RotationAxis: Z
+        -   Entity:
+                Id: 90b1ca46-af2d-40ce-a8b0-f2532a99ae27
+                Name: Sphere
+                Components:
+                    2d1d22ce4d18e913447be67497aeb7e7: !TransformComponent
+                        Id: 5880a723-fdf8-4c0c-a87e-e51e310b6f07
+                        Position: {X: 0.0, Y: 0.5, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    2bc6cbcb769b386cc620e7fd8d6de816: !ModelComponent
+                        Id: 4a75ce49-c8eb-4e6b-9911-14af15bd7a6b
+                        Model: 209f9f78-d960-42e0-a9a4-0a23a996fab7:Sphere
+                        Materials: {}
+        -   Entity:
+                Id: ad7d5f1e-d2dc-4ecd-89ce-f9d51158db6d
+                Name: Camera
+                Components:
+                    36b359e68b0290ee214d73ef7f738119: !TransformComponent
+                        Id: 12d5f743-e5f3-4501-bb9f-05e445b60deb
+                        Position: {X: 2.6, Y: 0.6, Z: -1.0}
+                        Rotation: {X: 0.0, Y: 0.82903755, Z: 0.0, W: 0.5591929}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    b726fc1f69cda6d15dd325f4bcba02c6: !CameraComponent
+                        Id: 86aaed60-7259-488c-9b1b-27d22e83b09c
+                        Name: null
+                        Projection: Perspective
+                        Slot: 677b3f5e-0cb8-43fa-8052-389b25aca3a8
+                    ca3e7a5c012aff45b1d7e89014bd58cf: !IINT.Stride.IK.BasicCameraController,IINT.Stride.IK.Game
+                        Id: 99f79795-4a87-4763-b033-fedc1b781f3a
+                        Gamepad: false
+                        KeyboardMovementSpeed: {X: 5.0, Y: 5.0, Z: 5.0}
+                        TouchMovementSpeed: {X: 0.7, Y: 0.7, Z: 0.3}
+                        SpeedFactor: 5.0
+                        KeyboardRotationSpeed: {X: 3.0, Y: 3.0}
+                        MouseRotationSpeed: {X: 1.0, Y: 1.0}
+                        TouchRotationSpeed: {X: 1.0, Y: 0.7}
+        -   Entity:
+                Id: cb3b1d55-b285-480f-babc-022daf065691
+                Name: mannequinModel
+                Components:
+                    890c195d4388f87ef85564e523c9d16e: !TransformComponent
+                        Id: 945806f6-43e2-4947-a4ae-4e81ea8e8de4
+                        Position: {X: 0.15531492, Y: 0.0, Z: 1.6851318}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children:
+                            ce2b753b459db8cb4bb6068bf240d0f4: ref!! 38552055-a115-4350-8a1b-cea4c2537c82
+                    1d00018783f17abd1e729fe0d1388c4c: !ModelComponent
+                        Id: 3d77ce38-26d4-4172-b5e7-8a5bd9523b39
+                        Model: f68ea240-695a-4de5-9884-60d77544fcd6:Models/mannequinModel
+                        Materials: {}
+        -   Entity:
+                Id: ce3e8da0-8987-4347-8902-c84cd49a09fe
+                Name: Right leg IK Chain
+                Components:
+                    2f26fa1670526624c1ad6bf5d80988e5: !TransformComponent
+                        Id: 38552055-a115-4350-8a1b-cea4c2537c82
+                        Position: {X: -0.13020775, Y: 1.0454216, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children:
+                            4965275f4948a1fa7efc8fc9b167a0d0: ref!! 8db67975-9aef-454e-9129-f4c3153294ff
+                            f241bc9ebb7369675a35d46f7c293678: ref!! f9e05e2e-bfb9-48d8-ad0c-e0045f26cfa7
+                            8e70ff303568935ebf63380231e77481: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
+                    d91ccbe77b77a335f870613dd88db941: !IINT.Stride.IK.IKChain,IINT.Stride.IK.Game
+                        Id: e4010a25-b003-4842-b1f4-68560f1311dd
+                        Link1NodeName: CATRigRLeg1
+                        Link2NodeName: CATRigRLeg2
+                        Target: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
+                        OtherSolution: false
+        -   Entity:
+                Id: eb3bd76d-1449-4b72-afc2-ce7e15e95594
+                Name: Sphere
+                Components:
+                    2d1d22ce4d18e913447be67497aeb7e7: !TransformComponent
+                        Id: 7b6023dd-249e-4c4a-b91f-7ebac2416092
+                        Position: {X: 0.0, Y: 0.5, Z: 4.938172}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
+                        Children: {}
+                    2bc6cbcb769b386cc620e7fd8d6de816: !ModelComponent
+                        Id: 21a192a1-7fad-4b94-b93f-ffd76ad64f7a
+                        Model: 209f9f78-d960-42e0-a9a4-0a23a996fab7:Sphere
+                        Materials: {}
