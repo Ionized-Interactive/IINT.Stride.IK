@@ -18,6 +18,7 @@ public struct ChainData
     public bool Other;
     public TransformComponent Target;
     public RotationAxis SurfaceNormalAxis;
+    public List<StaticNodeEx> StaticNodes;
 
     public Vector3 TargetVec
     {

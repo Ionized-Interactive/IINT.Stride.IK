@@ -1,0 +1,21 @@
+!Animation
+Id: eb90d9fc-a88f-452b-8d54-76c359c727c9
+SerializedVersion: {Stride: 2.0.0.0}
+Tags: []
+Source: !file ../../Resources/Animation/Sword_R.fbx
+AnimationStack: 0
+ClipDuration:
+    Enabled: false
+    StartAnimationTime: 0:00:00:00.0000000
+    EndAnimationTime: 0:00:00:00.8333333
+PivotPosition: {X: 0.0, Y: 0.0, Z: 0.0}
+RepeatMode: LoopInfinite
+Type: !StandardAnimationAssetType {}
+Skeleton: a0d324bd-326a-4fd8-88a9-fc5e4dcc62e5:Models/mannequinModel Skeleton
+SourceSkeleton: null
+RootMotion: false
+PreviewModel: f68ea240-695a-4de5-9884-60d77544fcd6:Models/mannequinModel
+AnimationTimeMinimum: 0:00:00:00.0000000
+AnimationTimeMaximum: 0:00:00:00.8333300
+~SourceHashes:
+    6bc4525f82f90680ed9cdefee06f6567~../../Resources/Animation/Sword_R.fbx: 140c2370216a7c9bac337b9b2e47e5d8

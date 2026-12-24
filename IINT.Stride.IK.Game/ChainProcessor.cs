@@ -1,10 +1,12 @@
-﻿using Stride.Core;
+﻿using Stride.Animations;
+using Stride.Core;
 using Stride.Core.Annotations;
 using Stride.Core.Mathematics;
 using Stride.Engine;
 using Stride.Engine.Design;
 using Stride.Games;
 using Stride.Rendering;
+using System.Runtime.CompilerServices;
 
 namespace IINT.Stride.IK;
 
@@ -12,20 +14,19 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
 {
     public ChainProcessor() : base(typeof(Chain))
     {
-        
+        Order = -499;
     }
 
-    void _findLink(SkeletonUpdater skeleton, string name, out int index)
+    int _findLink(SkeletonUpdater skeleton, string name)
     {
         for (int i = 0; i < skeleton.Nodes.Length; ++i)
         {
             if (skeleton.Nodes[i].Name == name)
             {
-                index = i;
-                return;
+                return i;
             }
         }
-        index = 0;
+        return 0;
         //throw new ArgumentException($"There is no bone called {name}");
     }
     Hint _findHint(Entity ent, HintType type)
@@ -57,8 +58,8 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
 
             if (data.Skeleton != null)
             {
-                _findLink(data.Skeleton, component.Link1NodeName, out data.ThighIndex);
-                _findLink(data.Skeleton, component.Link2NodeName, out data.LegIndex);
+                data.ThighIndex = _findLink(data.Skeleton, component.Link1NodeName);
+                data.LegIndex = _findLink(data.Skeleton, component.Link2NodeName);
 
                 data.ThighInitialPose = _node(data.Skeleton, data.ThighIndex).Transform.Rotation;
                 data.LegInitialPose = _node(data.Skeleton, data.LegIndex).Transform.Rotation;
@@ -83,6 +84,12 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
         data.Other = component.OtherSolution;
         data.Target = component.Target;
         data.SurfaceNormalAxis = component.SurfaceNormalAxis;
+
+        data.StaticNodes = new();
+        foreach(var node in component.StaticNodes)
+        {
+            data.StaticNodes.Add(new StaticNodeEx(data.Skeleton, node));
+        }
 
         return data;
     }
@@ -125,9 +132,19 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
 
         _setTransform(ref _node(chain.Skeleton, chain.ThighIndex), chain.ThighAxis, chain.SurfaceNormalAxis, ref chain.ThighInitialPose, alpha, delta);
         _setTransform(ref _node(chain.Skeleton, chain.LegIndex), chain.LegAxis, ref chain.LegInitialPose, (chain.Other ? 1 : -1) * beta);
+
+        foreach(var nullNode in chain.StaticNodes)
+        {
+            if (nullNode.Type.HasFlag(StaticNodeType.Rotation))
+                chain.Skeleton.NodeTransformations[nullNode.Index].Transform.Rotation = nullNode.Rotation;
+            if(nullNode.Type.HasFlag(StaticNodeType.Translation))
+                chain.Skeleton.NodeTransformations[nullNode.Index].Transform.Position = nullNode.Position;
+        }
+
+        chain.Skeleton.UpdateMatrices();
     }
 
-    public override void Update(GameTime time)
+    public override void Draw(RenderContext context)
     {
         //TODO: Use Dispatcher.ForBatched<??>
         foreach(var pair in ComponentDatas)

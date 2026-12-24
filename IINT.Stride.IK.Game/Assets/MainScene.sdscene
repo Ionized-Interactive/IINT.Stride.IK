@@ -159,7 +159,7 @@ Hierarchy:
                 Components:
                     890c195d4388f87ef85564e523c9d16e: !TransformComponent
                         Id: 945806f6-43e2-4947-a4ae-4e81ea8e8de4
-                        Position: {X: 0.15531492, Y: 0.0, Z: 1.6851318}
+                        Position: {X: 0.15531492, Y: -0.06764622, Z: 1.6851318}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
@@ -168,6 +168,13 @@ Hierarchy:
                         Id: 3d77ce38-26d4-4172-b5e7-8a5bd9523b39
                         Model: f68ea240-695a-4de5-9884-60d77544fcd6:Models/mannequinModel
                         Materials: {}
+                    c110cabab94a918a58f68f40caa2099b: !IK.AnimationStart,IINT.Stride.IK.Game
+                        Id: 8e7374ee-53dc-4cca-a076-403e541193f2
+                        Animations:
+                            ad7ff07aff3409c9183f27025b06f424:
+                                Clip: eb90d9fc-a88f-452b-8d54-76c359c727c9:Models/SwordAttack
+                                BlendOperation: LinearBlend
+                                StartTime: 0.0
         -   Entity:
                 Id: ce3e8da0-8987-4347-8902-c84cd49a09fe
                 Name: Right leg IK Chain
@@ -186,6 +193,13 @@ Hierarchy:
                         Link1NodeName: CATRigRLeg1
                         Link2NodeName: CATRigRLeg2
                         Target: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
+                        StaticNodes:
+                            f1e87116ffb4083a8f968d49b349be1c:
+                                Bone: CATRigHub001
+                                Type: Translation, Rotation
+                            5ecb9d44761a80778711d526bdf761e2:
+                                Bone: CATRigRLegAnkle
+                                Type: Rotation
                         SurfaceNormalAxis: Y
                         OtherSolution: false
         -   Entity:

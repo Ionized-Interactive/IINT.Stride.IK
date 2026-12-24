@@ -15,11 +15,9 @@ The following entity tree is needed:
     - Entity named `HintTarget` with only one `TransformComponent` that will serve as the target.
 
 Fill the `IK.Chain` component as follows:
-- Bone names from the skeletal mesh in the `Link(X) Node`, named leg and thigh specifically.
+- Bone names from the skeletal mesh in the `Link(X) Node`, named `CATRigRLeg1` and `CATRigRLeg2` specifically.
 - `SurfaceNormalAxis` if left `Unspecified` will use the 4DoF case. 
 - Set the `Target` the fourth entiity named `HintTarget` previously.
+- Fill `Static Nodes` with bones that should remain unaffected by animations, such as `CATRigHub001`, `CATRigRLegAnkle`.
 
-At runtime, a `IK.ChainProcessor` is handling the unit quaternions and trigonometry needed to output the rotation matrices into the skeleton.
-
-> [!IMPORTANT]
-> This was not tested with animations running on the skeletal mesh.
+At runtime, a `IK.ChainProcessor` is handling the unit quaternions and trigonometry needed to output the rotation matrices into the skeleton after Stride's `AnimationProcessor`.

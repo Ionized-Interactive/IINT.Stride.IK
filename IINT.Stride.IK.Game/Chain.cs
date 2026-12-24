@@ -18,6 +18,8 @@ namespace IINT.Stride.IK
 
         public TransformComponent Target;
 
+        public List<StaticNode> StaticNodes = new();
+
         /// <summary>
         /// If left unspecified, the chain would be 4DoF
         /// </summary>
