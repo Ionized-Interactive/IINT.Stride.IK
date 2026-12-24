@@ -2,4 +2,24 @@
 
 Trigonometric implementation for 6 or 4 DoF(Degrees of Freedom) (Z,Y -> 2 degrees) (X, Y, Z -> 3 degrees) for Stride 4.5.X.
 
-<img width="788" height="659" alt="image" src="https://github.com/user-attachments/assets/a9285b6c-14cd-4030-a44e-1cac996c0a14" />
+(6 degrees of freedom demo screenshot)
+
+<img width="1066" height="694" alt="image" src="https://github.com/user-attachments/assets/be4dc99d-0d7f-4f67-ace8-ba7dec93b00c" />
+
+# Usage
+The following entity tree is needed:
+- Character entity with skeletal mesh
+  - `IK.Chain` (position transform at left or right hip)
+    - `IK.Hint` (Hint = `Knee`) position transform at knee
+    - `IK.Hint` (Hint = `Ankle`) position transfor at ankle
+    - Entity named `HintTarget` with only one `TransformComponent` that will serve as the target.
+
+Fill the `IK.Chain` component as follows:
+- Bone names from the skeletal mesh in the `Link(X) Node`, named leg and thigh specifically.
+- `SurfaceNormalAxis` if left `Unspecified` will use the 4DoF case. 
+- Set the `Target` the fourth entiity named `HintTarget` previously.
+
+At runtime, a `IK.ChainProcessor` is handling the unit quaternions and trigonometry needed to output the rotation matrices into the skeleton.
+
+> [!IMPORTANT]
+> This was not tested with animations running on the skeletal mesh.
