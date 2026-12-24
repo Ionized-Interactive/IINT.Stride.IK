@@ -186,6 +186,7 @@ Hierarchy:
                         Link1NodeName: CATRigRLeg1
                         Link2NodeName: CATRigRLeg2
                         Target: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
+                        SurfaceNormalAxis: Y
                         OtherSolution: false
         -   Entity:
                 Id: eb3bd76d-1449-4b72-afc2-ce7e15e95594

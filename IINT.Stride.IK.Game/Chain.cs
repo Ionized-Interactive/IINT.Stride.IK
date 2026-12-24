@@ -5,7 +5,7 @@ using Stride.Engine.Design;
 namespace IINT.Stride.IK
 {
     [ComponentCategory("Inverse Kinematics")]
-    [Display("IK Chain 4dof")]
+    [Display("IK Chain 6dof")]
     [DataContract]
     [DefaultEntityComponentProcessor(typeof(ChainProcessor))]
     public class Chain : EntityComponent
@@ -17,6 +17,11 @@ namespace IINT.Stride.IK
         public string Link2NodeName;
 
         public TransformComponent Target;
+
+        /// <summary>
+        /// If left unspecified, the chain would be 4DoF
+        /// </summary>
+        public RotationAxis SurfaceNormalAxis = RotationAxis.Unespecified;
 
         public bool OtherSolution = false;
     }

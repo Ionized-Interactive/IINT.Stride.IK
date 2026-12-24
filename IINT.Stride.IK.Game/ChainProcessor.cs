@@ -25,7 +25,8 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
                 return;
             }
         }
-        throw new ArgumentException($"There is no bone called {name}");
+        index = 0;
+        //throw new ArgumentException($"There is no bone called {name}");
     }
     Hint _findHint(Entity ent, HintType type)
     {
@@ -36,33 +37,52 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
 
             if (h.HintType == type) return h;
         }
-        throw new NullReferenceException($"Unable to find IKHint type {type}");
+        return null;
+        //throw new NullReferenceException($"Unable to find IKHint type {type}");
     }
 
     protected override ChainData GenerateComponentData([NotNull] Entity entity, [NotNull] Chain component)
     {
-        ChainData data;
+        ChainData data = new ChainData();
 
-        var _model = entity.GetParent().Get<ModelComponent>();
-        data.Skeleton = _model.Skeleton;
+        var parent = entity.GetParent();
+        ModelComponent _model = null;
+        if (parent != null)
+        {
+            _model = parent.Get<ModelComponent>();
+        }
+        if (_model != null)
+        {
+            data.Skeleton = _model.Skeleton;
 
-        _findLink(data.Skeleton, component.Link1NodeName, out data.ThighIndex);
-        _findLink(data.Skeleton, component.Link2NodeName, out data.LegIndex);
+            if (data.Skeleton != null)
+            {
+                _findLink(data.Skeleton, component.Link1NodeName, out data.ThighIndex);
+                _findLink(data.Skeleton, component.Link2NodeName, out data.LegIndex);
+
+                data.ThighInitialPose = _node(data.Skeleton, data.ThighIndex).Transform.Rotation;
+                data.LegInitialPose = _node(data.Skeleton, data.LegIndex).Transform.Rotation;
+            }
+        }
 
         Hint knee = _findHint(entity, HintType.Knee);
         Hint ankle = _findHint(entity, HintType.Ankle);
 
-        data.ThighAxis = knee.RotationAxis;
-        data.LegAxis = ankle.RotationAxis;
+        if (knee != null)
+        {
+            data.ThighAxis = knee.RotationAxis;
+            data.ThighLength = knee.Entity.Transform.Position.Length();
 
-        data.ThighLength = knee.Entity.Transform.Position.Length();
-        data.LowerLegLength = Vector3.Distance(ankle.Entity.Transform.Position, knee.Entity.Transform.Position);
-
-        data.ThighInitialPose = _node(data.Skeleton, data.ThighIndex).Transform.Rotation;
-        data.LegInitialPose = _node(data.Skeleton, data.LegIndex).Transform.Rotation;
+            if(ankle != null)
+            {
+                data.LegAxis = ankle.RotationAxis;
+                data.LowerLegLength = Vector3.Distance(ankle.Entity.Transform.Position, knee.Entity.Transform.Position);
+            }
+        }
 
         data.Other = component.OtherSolution;
         data.Target = component.Target;
+        data.SurfaceNormalAxis = component.SurfaceNormalAxis;
 
         return data;
     }
@@ -72,16 +92,30 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
         return ref skeleton.NodeTransformations[index];
     }
 
+    static float YZLength(Vector3 v)
+    {
+        return new Vector2(v.Z, v.Y).Length();
+    }
+
+    static float YZLengthSq(Vector3 v)
+    {
+        return new Vector2(v.Z, v.Y).LengthSquared();
+    }
+
     void Update(ref ChainData chain)
     {
+        if (chain.Skeleton == null) return;
+
         //https://www.alanzucconi.com/2018/05/02/ik-2d-1/
-        float gamma = MathF.Atan2(-chain.TargetVec.Z, -chain.TargetVec.Y); //Legs move in the YZ plane.
-                                                           //law of cosines
+        float gamma = MathF.Atan2(-chain.TargetVec.Z, -chain.TargetVec.Y); //Legs vertically move in the YZ plane.
+        float delta = -MathF.Atan2(-chain.TargetVec.X, -chain.TargetVec.Y);
+        //float delta = 0.0f;
+        //law of cosines
         float a2 = chain.LowerLegLength * chain.LowerLegLength;
-        float b2 = chain.TargetVec.LengthSquared();
+        float b2 = YZLengthSq(chain.TargetVec);
         float c2 = chain.ThighLength * chain.ThighLength;
 
-        float cos_alpha = (b2 + c2 - a2) / (2 * chain.TargetVec.Length() * chain.ThighLength);
+        float cos_alpha = (b2 + c2 - a2) / (2 * YZLength(chain.TargetVec) * chain.ThighLength);
         cos_alpha = MathUtil.Clamp(cos_alpha, -1, 1);
         float alpha = !chain.Other ? gamma - MathF.Acos(cos_alpha) : gamma + MathF.Acos(cos_alpha);
 
@@ -89,7 +123,7 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
         cos_beta = MathUtil.Clamp(cos_beta, -1, 1);
         float beta = MathF.PI - MathF.Acos(cos_beta);
 
-        _setTransform(ref _node(chain.Skeleton, chain.ThighIndex), chain.ThighAxis, ref chain.ThighInitialPose, alpha);
+        _setTransform(ref _node(chain.Skeleton, chain.ThighIndex), chain.ThighAxis, chain.SurfaceNormalAxis, ref chain.ThighInitialPose, alpha, delta);
         _setTransform(ref _node(chain.Skeleton, chain.LegIndex), chain.LegAxis, ref chain.LegInitialPose, (chain.Other ? 1 : -1) * beta);
     }
 
@@ -115,6 +149,37 @@ public class ChainProcessor : EntityProcessor<Chain, ChainData>
                 break;
             case RotationAxis.Z:
                 node.Transform.Rotation = initial * Quaternion.RotationZ(angle);
+                break;
+            default: break;
+        }
+    }
+
+    void _setTransform(ref ModelNodeTransformation node, RotationAxis axis1, RotationAxis axis2, ref Quaternion initial, float theta, float phi)
+    {
+        switch (axis1)
+        {
+            case RotationAxis.X:
+                node.Transform.Rotation = initial * Quaternion.RotationX(theta);
+                break;
+            case RotationAxis.Y:
+                node.Transform.Rotation = initial * Quaternion.RotationY(theta);
+                break;
+            case RotationAxis.Z:
+                node.Transform.Rotation = initial * Quaternion.RotationZ(theta);
+                break;
+            default: break;
+        }
+
+        switch (axis2)
+        {
+            case RotationAxis.X:
+                node.Transform.Rotation *= Quaternion.RotationX(phi);
+                break;
+            case RotationAxis.Y:
+                node.Transform.Rotation *= Quaternion.RotationY(phi);
+                break;
+            case RotationAxis.Z:
+                node.Transform.Rotation *= Quaternion.RotationZ(phi);
                 break;
             default: break;
         }

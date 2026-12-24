@@ -17,6 +17,7 @@ public struct ChainData
     public Quaternion LegInitialPose;
     public bool Other;
     public TransformComponent Target;
+    public RotationAxis SurfaceNormalAxis;
 
     public Vector3 TargetVec
     {

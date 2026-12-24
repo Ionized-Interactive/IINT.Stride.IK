@@ -2,6 +2,7 @@
 
 public enum RotationAxis
 {
+    Unespecified,
     X,
     Y,
     Z
