@@ -16,6 +16,9 @@
     <PackageReference Include="Stride.AssetCompiler" Version="4.5.12-nightly.20261219.635" IncludeAssets="build;buildTransitive" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IINT.Stride.IK\IINT.Stride.IK.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <StrideUpgradeRecord Include="Stride" Version="4.5.12-nightly.20261219.635" />
   </ItemGroup>
 </Project>

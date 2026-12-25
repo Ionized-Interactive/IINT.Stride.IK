@@ -24,7 +24,7 @@ Hierarchy:
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    eb45451b4a50bd77b5a0d3645b8711cd: !Hint
+                    eb45451b4a50bd77b5a0d3645b8711cd: !IINT.Stride.IK.Hint,IINT.Stride.IK
                         Id: 81e2d9b6-b908-4f69-bd2f-1f1453ac418c
                         HintType: Ankle
                         RotationAxis: Z
@@ -111,7 +111,7 @@ Hierarchy:
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    3db418a8f7b37a63ea528bc224198bec: !Hint
+                    3db418a8f7b37a63ea528bc224198bec: !IINT.Stride.IK.Hint,IINT.Stride.IK
                         Id: edf13848-5071-470b-bc93-cc21c99168f7
                         HintType: Knee
                         RotationAxis: Z
@@ -188,7 +188,7 @@ Hierarchy:
                             4965275f4948a1fa7efc8fc9b167a0d0: ref!! 8db67975-9aef-454e-9129-f4c3153294ff
                             f241bc9ebb7369675a35d46f7c293678: ref!! f9e05e2e-bfb9-48d8-ad0c-e0045f26cfa7
                             8e70ff303568935ebf63380231e77481: ref!! 180a240f-a63a-4a90-b7bd-7148e86e0455
-                    9ceb47ccbb788f8a0d2c1e8b5f734f1b: !IINT.Stride.IK.Chain,IINT.Stride.IK.Game
+                    9ceb47ccbb788f8a0d2c1e8b5f734f1b: !IINT.Stride.IK.Chain,IINT.Stride.IK
                         Id: 78a91e68-66fb-46d6-b006-59679be363be
                         Link1NodeName: CATRigRLeg1
                         Link2NodeName: CATRigRLeg2

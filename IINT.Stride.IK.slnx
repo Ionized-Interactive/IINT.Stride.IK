@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="IINT.Stride.IK/IINT.Stride.IK.csproj" />
+  <Project Path="IINT.Stride.IK.Game/IINT.Stride.IK.Game.csproj" />
+  <Project Path="IINT.Stride.IK.Windows/IINT.Stride.IK.Windows.csproj" DefaultStartup="true" />
+</Solution>
