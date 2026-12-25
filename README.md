@@ -1,4 +1,4 @@
-# Trigonometric Inverse Kinematics (6 DoF/4 DoF) for Stride
+# Trigonometric Inverse Kinematics (6 DoF) for Stride
 
 Trigonometric implementation for 6 or 4 DoF(Degrees of Freedom) (Z,Y -> 2 degrees) (X, Y, Z -> 3 degrees) for Stride 4.5.X.
 
